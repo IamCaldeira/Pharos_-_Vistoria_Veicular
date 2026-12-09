@@ -1,6 +1,5 @@
 <p align="center">
   <img src="assets/readme/cabecalho.svg" alt="Pharos: o farol do patrimônio público. Vigiar, registrar, comprovar." width="100%">
-  <img src="assets/readme/selos.svg" alt="Python 3.11+ · SQLite · Funciona sem internet · Aplicativo Android · PDF autenticado · Sem frameworks" width="100%">
 </p>
 
 # Pharos
@@ -11,7 +10,7 @@ Sistema para **automatizar a vistoria visual dos veículos e máquinas** da frot
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-01.svg" height="28" align="top" alt="01"> Por que ele existe
+## <img src="assets/readme/secao-01.svg" height="34" align="top" alt="01"> Por que ele existe
 
 A vistoria visual da frota envolve muitos veículos, muitas fotos e muita conferência de cadastro. Com o sistema:
 
@@ -24,9 +23,9 @@ A vistoria visual da frota envolve muitos veículos, muitas fotos e muita confer
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-02.svg" height="28" align="top" alt="02"> Como funciona
+## <img src="assets/readme/secao-02.svg" height="34" align="top" alt="02"> Como funciona
 
-<img src="assets/readme/roteiro.svg" alt="Roteiro: pareie o celular, vistorie no pátio, confira e emita o relatório" width="100%">
+<img src="assets/readme/rota.svg" alt="Rota da vistoria: pareie o celular, vistorie no pátio, confira e emita o relatório" width="100%">
 
 ```
   Aplicativo (celular)  ──Wi-Fi do hotspot──▶  Notebook (servidor.py)
@@ -38,9 +37,9 @@ O servidor local, feito em Python, cria duas autoridades certificadoras: uma par
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-03.svg" height="28" align="top" alt="03"> Recursos
+## <img src="assets/readme/secao-03.svg" height="34" align="top" alt="03"> Recursos
 
-<img src="assets/readme/ficha.svg" alt="Ficha de recursos do Pharos, detalhados na tabela abaixo" width="100%">
+<img src="assets/readme/legenda.svg" alt="Legenda: recursos do Pharos, detalhados na tabela abaixo" width="100%">
 
 <details>
 <summary>Ver todas as funções do painel e do aplicativo</summary>
@@ -61,7 +60,7 @@ O servidor local, feito em Python, cria duas autoridades certificadoras: uma par
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-04.svg" height="28" align="top" alt="04"> Instalação
+## <img src="assets/readme/secao-04.svg" height="34" align="top" alt="04"> Instalação
 
 - Notebook com Windows e **Python 3** instalado (marque *Add Python to PATH* na instalação).
 - Celular Android com o aplicativo de vistoria.
@@ -75,7 +74,7 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-05.svg" height="28" align="top" alt="05"> Uso diário
+## <img src="assets/readme/secao-05.svg" height="34" align="top" alt="05"> Uso diário
 
 1. Ligue o **Hotspot móvel** do Windows e conecte o celular a ele.
 2. Dois cliques em **`iniciar.bat`**. A janela do servidor mostra a marca do Pharos animada e o painel abre sozinho (`http://localhost:8000`).
@@ -107,7 +106,7 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-06.svg" height="28" align="top" alt="06"> Onde ficam os arquivos (pasta `dados`)
+## <img src="assets/readme/secao-06.svg" height="34" align="top" alt="06"> Onde ficam os arquivos (pasta `dados`)
 
 | Pasta | Conteúdo |
 |---|---|
@@ -122,19 +121,19 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-07.svg" height="28" align="top" alt="07"> Personalizar o cabeçalho do PDF
+## <img src="assets/readme/secao-07.svg" height="34" align="top" alt="07"> Personalizar o cabeçalho do PDF
 
 Edite a lista `CABECALHO` em `pharos/relatorio/base.py`. O brasão é `web\brasao.png`.
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-08.svg" height="28" align="top" alt="08"> Atualizando de uma versão antiga
+## <img src="assets/readme/secao-08.svg" height="34" align="top" alt="08"> Atualizando de uma versão antiga
 
 Esta versão usa um banco novo: comece com a pasta `dados` vazia (guarde a antiga se precisar consultar).
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-09.svg" height="28" align="top" alt="09"> Estrutura do projeto
+## <img src="assets/readme/secao-09.svg" height="34" align="top" alt="09"> Estrutura do projeto
 
 ```
 sistema_vistorias/
@@ -158,7 +157,7 @@ sistema_vistorias/
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-10.svg" height="28" align="top" alt="10"> Tecnologias
+## <img src="assets/readme/secao-10.svg" height="34" align="top" alt="10"> Tecnologias
 
 - **Python** (biblioteca padrão: `http.server`, `sqlite3`), **reportlab** (PDF), **Pillow** (miniaturas), **segno** (QR Code), **cryptography** (certificado local), **openpyxl** (Excel), **pillow-heif** (fotos HEIC).
 - **HTML, CSS e JavaScript** puros no painel, sem frameworks. O aplicativo Android (Flutter) é um projeto à parte.
@@ -166,7 +165,7 @@ sistema_vistorias/
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-11.svg" height="28" align="top" alt="11"> Créditos
+## <img src="assets/readme/secao-11.svg" height="34" align="top" alt="11"> Créditos
 
 - [Font Awesome Free](https://fontawesome.com/license/free): ícones do painel sob CC BY 4.0, fontes sob SIL OFL 1.1 e código sob MIT.
 - Mapa: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
