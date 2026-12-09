@@ -8,6 +8,10 @@
 
 Sistema para **automatizar a vistoria visual dos veículos e máquinas** da frota municipal da Prefeitura de Caldeira de Minas. O objetivo é tornar o levantamento mais **rápido**, **padronizado** e **organizado**: cada vistoria segue o mesmo roteiro, os dados e as fotos vão direto do celular para o notebook, e os relatórios saem prontos.
 
+![Painel do Pharos com os cartões de andamento, o progresso por secretaria e o QR Code para conectar o aplicativo](assets/capturas/02-painel.png)
+
+> As capturas usam dados fictícios, criados só para demonstração: placas, patrimônios e pessoas não existem. As fotos são de um Fiat Cronos real, publicadas no Wikimedia Commons, com a placa verdadeira coberta por uma placa fictícia (veja os [créditos](#créditos-das-fotos)).
+
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
 ## <img src="assets/readme/secao-01.svg" height="34" align="top" alt="01"> Por que ele existe
@@ -60,7 +64,41 @@ O servidor local, feito em Python, cria duas autoridades certificadoras: uma par
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-04.svg" height="34" align="top" alt="04"> Instalação
+## <img src="assets/readme/secao-04.svg" height="34" align="top" alt="04"> Telas do sistema
+
+### Entrada
+
+Cada pessoa entra com a matrícula e a senha. No primeiro uso, a mesma tela cria o administrador.
+
+![Tela de entrada com a logo do Pharos, o brasão e os campos de matrícula e senha](assets/capturas/01-login.png)
+
+### Ficha do veículo
+
+Fotos de cada etapa do roteiro, com hora e GPS, seguidas da conferência, das providências, das assinaturas e do histórico.
+
+![Ficha de um Fiat Cronos com as dez fotos do roteiro, abaixo da barra do topo](assets/capturas/03-veiculo.jpg)
+
+### Painel completo
+
+Cartões de andamento, progresso por secretaria, pendências e, no fim, a lista de veículos e máquinas com busca, filtro por secretaria, importação da planilha e relatórios.
+
+![Página inteira do painel, da barra do topo até a lista de veículos com status, situação, etapas, vistoriador e PDF](assets/capturas/05-lista.png)
+
+### Relatório em PDF
+
+Dados do cadastro e da vistoria, conferência e registro fotográfico, com número de controle e código de autenticidade no rodapé.
+
+![Páginas 1 e 2 do relatório fotográfico de um veículo](assets/capturas/04-relatorio.jpg)
+
+### Verificação do relatório
+
+Qualquer pessoa confere em `/verificar` se o PDF é autêntico, digitando o número e o código.
+
+![Página de verificação confirmando um relatório autêntico](assets/capturas/06-verificacao.png)
+
+<img src="assets/readme/divisor.svg" alt="" width="100%">
+
+## <img src="assets/readme/secao-05.svg" height="34" align="top" alt="05"> Instalação
 
 - Notebook com Windows e **Python 3** instalado (marque *Add Python to PATH* na instalação).
 - Celular Android com o aplicativo de vistoria.
@@ -74,7 +112,7 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-05.svg" height="34" align="top" alt="05"> Uso diário
+## <img src="assets/readme/secao-06.svg" height="34" align="top" alt="06"> Uso diário
 
 1. Ligue o **Hotspot móvel** do Windows e conecte o celular a ele.
 2. Dois cliques em **`iniciar.bat`**. A janela do servidor mostra a marca do Pharos animada e o painel abre sozinho (`http://localhost:8000`).
@@ -106,7 +144,7 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-06.svg" height="34" align="top" alt="06"> Onde ficam os arquivos (pasta `dados`)
+## <img src="assets/readme/secao-07.svg" height="34" align="top" alt="07"> Onde ficam os arquivos (pasta `dados`)
 
 | Pasta | Conteúdo |
 |---|---|
@@ -121,19 +159,19 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-07.svg" height="34" align="top" alt="07"> Personalizar o cabeçalho do PDF
+## <img src="assets/readme/secao-08.svg" height="34" align="top" alt="08"> Personalizar o cabeçalho do PDF
 
 Edite a lista `CABECALHO` em `pharos/relatorio/base.py`. O brasão é `web\brasao.png`.
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-08.svg" height="34" align="top" alt="08"> Atualizando de uma versão antiga
+## <img src="assets/readme/secao-09.svg" height="34" align="top" alt="09"> Atualizando de uma versão antiga
 
 Esta versão usa um banco novo: comece com a pasta `dados` vazia (guarde a antiga se precisar consultar).
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-09.svg" height="34" align="top" alt="09"> Estrutura do projeto
+## <img src="assets/readme/secao-10.svg" height="34" align="top" alt="10"> Estrutura do projeto
 
 ```
 sistema_vistorias/
@@ -150,6 +188,7 @@ sistema_vistorias/
 ├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png, pharos.svg e pharos-negativo.svg (logo)
 ├── testes/              python -m unittest discover -s testes -t .
 ├── assets/readme/       imagens deste README
+├── assets/capturas/     capturas de tela com dados fictícios
 ├── docs/superpowers/specs/  o desenho aprovado
 ├── instalar.bat, iniciar.bat, LEIA-ME.txt
 └── dados/               criada no primeiro uso (banco, fotos, relatórios, certificados)
@@ -157,7 +196,7 @@ sistema_vistorias/
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-10.svg" height="34" align="top" alt="10"> Tecnologias
+## <img src="assets/readme/secao-11.svg" height="34" align="top" alt="11"> Tecnologias
 
 - **Python** (biblioteca padrão: `http.server`, `sqlite3`), **reportlab** (PDF), **Pillow** (miniaturas), **segno** (QR Code), **cryptography** (certificado local), **openpyxl** (Excel), **pillow-heif** (fotos HEIC).
 - **HTML, CSS e JavaScript** puros no painel, sem frameworks. O aplicativo Android (Flutter) é um projeto à parte.
@@ -165,7 +204,20 @@ sistema_vistorias/
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
-## <img src="assets/readme/secao-11.svg" height="34" align="top" alt="11"> Créditos
+## <img src="assets/readme/secao-12.svg" height="34" align="top" alt="12"> Créditos
 
 - [Font Awesome Free](https://fontawesome.com/license/free): ícones do painel sob CC BY 4.0, fontes sob SIL OFL 1.1 e código sob MIT.
 - Mapa: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+### Créditos das fotos
+
+As fotos do veículo nas capturas de tela são do Wikimedia Commons, todas de **Just a Man**, sob a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Alterações: a placa verdadeira foi coberta por uma placa fictícia, as imagens foram reduzidas e recortadas (placa e painel), a lateral direita é a lateral esquerda espelhada e o sistema aplicou a marca d'água.
+
+- [2022 Fiat Cronos 1.3 Drive GSE (front view)](https://commons.wikimedia.org/wiki/File:2022_Fiat_Cronos_1.3_Drive_GSE_(front_view).jpg) (frente), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2022 Fiat Cronos 1.3 Drive GSE (rear view)](https://commons.wikimedia.org/wiki/File:2022_Fiat_Cronos_1.3_Drive_GSE_(rear_view).jpg) (traseira e placa), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2022 Fiat Cronos 1.3 Drive GSE (side view)](https://commons.wikimedia.org/wiki/File:2022_Fiat_Cronos_1.3_Drive_GSE_(side_view).jpg) (laterais), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2024 Fiat Cronos 1.3 GSE S-Design (driver door)](https://commons.wikimedia.org/wiki/File:2024_Fiat_Cronos_1.3_GSE_S-Design_(driver_door).jpg) (chassi), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2024 Fiat Cronos Precision interior](https://commons.wikimedia.org/wiki/File:2024_Fiat_Cronos_Precision_interior.jpg) (painel), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2025 Fiat Cronos interior](https://commons.wikimedia.org/wiki/File:2025_Fiat_Cronos_interior.jpg) (interior), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [Fate Sentiva Sport 185-65 R15 on a Fiat Cronos](https://commons.wikimedia.org/wiki/File:Fate_Sentiva_Sport_185-65_R15_on_a_Fiat_Cronos.jpg) (pneus), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
+- [2025 Fiat Cronos 1.3 Firefly engine](https://commons.wikimedia.org/wiki/File:2025_Fiat_Cronos_1.3_Firefly_engine.jpg) (motor), de Just a Man, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)
