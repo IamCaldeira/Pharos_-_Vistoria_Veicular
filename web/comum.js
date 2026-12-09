@@ -40,8 +40,8 @@ function iniciarSessao(aoEntrar) {
   let tela = $('#login');
   if (!tela) {
     tela = document.createElement('div'); tela.id = 'login';
-    tela.innerHTML = `<div class="caixa-login"><img src="/web/brasao.png" alt="">
-      <h2>Levantamento da Frota</h2><small>Prefeitura Municipal de Caldeira de Minas<br>Departamento de Patrimônio</small>
+    tela.innerHTML = `<div class="caixa-login"><img class="lg-pharos" src="/web/pharos.svg" alt="Pharos: o farol do patrimônio público">
+      <div class="orgao"><img src="/web/brasao.png" alt="Brasão de Caldeira de Minas"><div><strong>Prefeitura Municipal de Caldeira de Minas</strong><span>Secretaria de Administração e Desenvolvimento Econômico</span><span>Departamento de Patrimônio</span></div></div>
       <form id="lg-login"><label>Matrícula</label><input type="text" id="lg-mat" autocomplete="username" placeholder="com ou sem pontos e hífen">
         <label>Senha</label><input type="password" id="lg-senha" autocomplete="current-password">
         <div class="erro" id="lg-erro"></div>

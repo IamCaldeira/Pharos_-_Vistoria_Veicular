@@ -18,16 +18,21 @@ label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px;color:#3341
 .erro{color:var(--verm);font-weight:600;min-height:20px}
 /* login */
 #login{position:fixed;inset:0;background:var(--azul);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-#login .caixa-login{background:#fff;border-radius:14px;padding:26px;width:100%;max-width:400px;text-align:center}
-#login img{width:84px}
-#login h2{margin:8px 0 2px;color:var(--azul);font-size:20px}
-#login small{color:var(--cinza)}
+#login .caixa-login{background:#fff;border-radius:14px;padding:26px;width:100%;max-width:440px;text-align:center}
+#login .lg-pharos{display:block;width:100%;max-width:330px;margin:-20px auto -12px}
+#login .orgao{justify-content:center;text-align:left;padding:12px 0 4px;border-top:1px solid var(--borda);color:var(--azul)}
+#login .orgao span{color:var(--cinza)}
 #login form{text-align:left;margin-top:8px}
 #login .btn{width:100%;margin-top:16px;padding:13px}
 /* painel */
 .topo{background:var(--azul);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.topo img{height:54px}
-.topo h1{margin:0;font-size:19px}.topo small{opacity:.85}
+.topo .marca-pharos{height:44px;display:block}
+.topo .sep{width:1px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.3)}
+.orgao{display:flex;align-items:center;gap:10px;line-height:1.25}
+.orgao img{height:48px;width:auto}
+.orgao strong{display:block;font-size:14px;letter-spacing:.2px}
+.orgao span{display:block;font-size:12.5px;opacity:.85}
+@media (max-width:760px){.topo .sep,.topo .orgao span{display:none}}
 .topo .dir{margin-left:auto;display:flex;align-items:center;gap:12px}
 main{padding:18px 20px;max-width:1500px;margin:auto}
 .linha1{display:grid;grid-template-columns:1fr 290px;gap:16px}
