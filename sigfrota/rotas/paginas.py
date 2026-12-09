@@ -5,6 +5,7 @@ import re
 
 from ..certificados import digital_da_autoridade_app
 from ..erros import RotaErro
+from ..permissoes import exigir_visivel, recorte
 
 try:
     import segno
@@ -63,6 +64,8 @@ def foto(p, m):
     chave, arq = m[1], m[2]
     if not re.fullmatch(r"[A-Z0-9]+", chave) or not re.fullmatch(r"[\w.\-]+", arq):
         raise RotaErro("Não permitido", 403)
+    if recorte(p.usuario) is not None:
+        exigir_visivel(p.usuario, p.app.banco.um("SELECT * FROM veiculos WHERE chave=?", chave))
     origem = p.app.fotos_dir / chave / arq
     try:
         w = int(p.q("w") or 0)

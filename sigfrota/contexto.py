@@ -33,6 +33,7 @@ class Contexto:
         self.tentativas = {}
         self.ips_fixos = None  # os testes fixam os endereços
         self.log = print
+        self.gerar_pdf_veiculo = None  # definido pelo módulo de relatórios
         self.lock = threading.RLock()
 
     def ips_locais(self):
