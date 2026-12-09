@@ -15,42 +15,32 @@ A vistoria visual da frota envolve muitos veículos, muitas fotos e muita confer
 
 ## Principais funções
 
-| Painel (notebook) | Aplicativo de vistoria (celular) |
+| Painel (notebook) | Aplicativo de vistoria (Android) |
 |---|---|
-| Importa a planilha do patrimônio (CSV ou Excel) | Lista de veículos com busca e filtros |
-| Cartões, progresso geral e andamento por secretaria | Situação, categoria, estado do veículo, odômetro, local, motorista |
-| Pendências, divergências e alertas por veículo | Itens de segurança (estepe, triângulo, macaco, chave) |
-| Mapa das vistorias (GPS) | Roteiro de fotos com 11 etapas, revisão e conclusão |
-| Relatórios PDF: por veículo, geral, por secretaria e pendências | Cadastro de veículo encontrado fora da lista |
-| Verificação de autenticidade dos relatórios | GPS em cada foto |
-| Usuários com perfis (administrador e vistoriador) | Modo offline com envio automático |
-| Exportação em CSV | Instalável na tela inicial (PWA) |
-
-## O que é registrado na vistoria
-
-- **Situação aparente:** em uso, parado, em oficina, inservível/sucata ou não localizado (neste caso não são pedidas fotos).
-- **Categoria:** veículo ou máquina. Para máquinas, pergunta se há placa patrimonial colada.
-- **Estado:** plotagem, placa legível, para-brisa quebrado e faróis/lanternas (se houver defeito, a descrição é obrigatória).
-- **Uso:** odômetro/horímetro, local onde está, onde é utilizado, nome do motorista/operador e observações.
-- **Itens de segurança:** estepe, triângulo, macaco e chave de roda (ou "não se aplica").
-- **Fotos:** frente, traseira, laterais, placa/plaqueta, chassi, painel, interior, pneus, avarias e motor.
-
-Essas informações aparecem no painel, no relatório PDF e na exportação em CSV.
+| Importa a planilha do patrimônio (CSV ou Excel) | Lista de veículos e máquinas, funciona offline |
+| Cartões, progresso geral e andamento por secretaria | Tipo de vistoria, hodômetro/horímetro com validação |
+| Conferência: aprova ou devolve a vistoria | Roteiros por tipo de bem (veículo, máquina, implemento) |
+| Providências (pendência grave, placa patrimonial nova) | Posse: própria, cedida ou cedida a terceiros |
+| Histórico e comparativo entre vistorias | Fotos com data, hora e GPS |
+| Envios do app e decisão de conflitos | Assinaturas do vistoriador e do responsável |
+| Relatórios PDF (sem QR Code) e verificação por número e código | Pareamento pelo QR Code do painel |
+| Secretarias e transferência com termo | |
+| Auditoria, usuários e perfis (admin, vistoriador, gestor da secretaria, consulta) | |
 
 ## Como funciona
 
 ```
-  Celular (vistoriador)  ──Wi-Fi do hotspot──▶  Notebook (servidor.py)
-    fotos, GPS, dados                             banco SQLite, fotos, PDFs
-                                                  painel em http://localhost:8000
+  Aplicativo (celular)  ──Wi-Fi do hotspot──▶  Notebook (servidor.py)
+    fotos, GPS, dados        HTTPS :8444         banco SQLite, fotos, PDFs
+                                                 painel em http://localhost:8000
 ```
 
-O notebook roda um servidor local feito em Python e cria o próprio certificado de segurança, para que o celular possa usar o GPS e o modo offline. Não é preciso internet durante o uso (só o fundo do mapa depende dela).
+O servidor local, feito em Python, cria duas autoridades certificadoras: uma para o navegador (porta 8443) e outra exclusiva do aplicativo (porta 8444). O aplicativo só confia na impressão digital do certificado lida no QR Code de pareamento, então não é preciso instalar certificado no celular. Não é preciso internet durante o uso (só o fundo do mapa depende dela).
 
 ## Requisitos
 
 - Notebook com Windows e **Python 3** instalado (marque *Add Python to PATH* na instalação).
-- Celular Android ou iPhone com navegador.
+- Celular Android com o aplicativo SIGFrota.
 - Internet na instalação. No uso diário, só o fundo do mapa precisa dela.
 
 ## Instalação (uma única vez, com internet)
@@ -66,33 +56,27 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 3. **Primeiro uso:** crie o usuário **administrador** (nome, matrícula e senha).
 4. Em **Usuários**, o administrador cria os vistoriadores (matrícula + senha inicial). Cada um pode trocar a própria senha em **Alterar senha**.
 
-### Celular novo (uma vez por aparelho)
+### Aplicativo no celular (uma vez por aparelho)
 
-Isso tira o aviso de "conexão não segura" e libera o GPS e o modo offline.
-
-1. No painel, toque em **Celular novo? Instalar certificado** e leia o QR Code (ou abra `http://IP-DO-NOTEBOOK:8000/certificado` no celular).
-2. Baixe e instale o certificado (o passo a passo para Android e iPhone está na própria página).
-3. Leia o QR Code principal do painel e entre **com conexão** uma vez, para o celular baixar a lista de veículos. Opcional: *Adicionar à tela inicial*.
-4. Se o IP do notebook mudar, **não** é preciso instalar nada de novo.
-
-### Modo offline
-
-- Longe do hotspot, a vistoria continua normalmente: fotos, dados e GPS ficam salvos no celular. No topo aparece *Sem conexão · N envios pendentes*.
-- Ao voltar ao alcance do notebook, tudo é enviado sozinho e o relatório PDF é gerado.
-- **Não limpe os dados do navegador** enquanto houver envios pendentes.
-- Os horários registrados são os do momento da foto ou da vistoria.
+1. Instale o aplicativo SIGFrota no Android.
+2. No painel, o quadro **Conectar o aplicativo** mostra o QR Code de pareamento. No aplicativo, escolha *Conectar ao servidor* e leia o QR Code.
+3. Entre com matrícula e senha. O aplicativo baixa a lista de veículos e passa a funcionar offline.
+4. Se o IP do notebook mudar, leia o QR Code de novo.
+5. Ao voltar ao alcance do notebook, as vistorias são enviadas com as fotos e o PDF é gerado.
 
 ### Perfis
 
-- **Administrador:** tudo (importar, editar, excluir, zerar banco, usuários).
-- **Vistoriador:** vistoria no celular, consulta no painel e geração de relatórios.
+- **Administrador:** tudo (importar, editar, excluir, zerar banco, usuários, secretarias, auditoria).
+- **Vistoriador:** vistoria no aplicativo, consulta no painel e relatórios.
+- **Gestor da Secretaria:** vê, confere e emite relatórios só da sua secretaria.
+- **Consulta:** relatórios.
 - 5 senhas erradas seguidas bloqueiam a matrícula por 5 minutos.
 
 ### Relatórios
 
 - Botão **Relatórios** no painel: geral da frota, por secretaria e pendências (todas ou por secretaria, com campo de ciência do chefe do setor).
 - O relatório de cada veículo é gerado ao concluir a vistoria.
-- Todo PDF tem **número de controle**, **código de autenticidade** e QR Code no rodapé. A verificação é feita no painel (*Relatórios › Verificar*) ou pelo QR Code, na rede do notebook.
+- Todo PDF tem **número de controle** e **código de autenticidade** no rodapé (sem QR Code). A verificação é feita em `/verificar` ou no painel (*Relatórios › Verificar*), digitando os dois.
 
 ## Onde ficam os arquivos (pasta `dados`)
 
@@ -109,36 +93,34 @@ Isso tira o aviso de "conexão não segura" e libera o GPS e o modo offline.
 
 ## Personalizar o cabeçalho do PDF
 
-Edite a lista `CABECALHO` no início de `relatorio.py`. O brasão é `web\brasao.png`.
+Edite a lista `CABECALHO` em `sigfrota/relatorio/base.py`. O brasão é `web\brasao.png`.
 
 ## Atualizando de uma versão antiga
 
-Extraia o ZIP novo sobre a pasta antiga e **não apague a pasta `dados`**. O banco é atualizado sozinho. Ao abrir, o sistema pede para criar o administrador.
+Esta versão usa um banco novo: comece com a pasta `dados` vazia (guarde a antiga se precisar consultar).
 
 ## Estrutura do projeto
 
 ```
 sistema_vistorias/
-├── servidor.py          servidor local: painel, API, HTTPS, banco de dados
-├── relatorio.py         geração dos relatórios em PDF
-├── instalar.bat         instalação única
-├── iniciar.bat          abre o sistema
-├── README.md
-├── LEIA-ME.txt          guia rápido de instalação e uso
-├── web/
-│   ├── painel.html      painel do notebook
-│   ├── celular.html     aplicativo de vistoria
-│   ├── certificado.html instruções do certificado no celular
-│   ├── comum.js         funções comuns (login, comunicação com o servidor)
-│   ├── estilo.css       aparência
-│   ├── sw.js            service worker (modo offline)
-│   ├── fa/              ícones Font Awesome (baixados na instalação)
-│   └── manifest.webmanifest, brasao.png, icon-192.png, icon-512.png
+├── servidor.py          ponto de entrada (só chama sigfrota.principal)
+├── sigfrota/            pacote do servidor
+│   ├── principal.py     inicialização: ícones, certificados, HTTP, HTTPS e HTTPS do app
+│   ├── pedido.py        servidor HTTP, rotas e permissões por pedido
+│   ├── db.py            banco SQLite e gatilhos
+│   ├── definicoes.py    etapas, tipos de vistoria e campos
+│   ├── sync.py          recebimento das vistorias do aplicativo
+│   ├── rotas/           uma rota por assunto (app, veículos, vistorias, relatórios...)
+│   └── relatorio/       PDFs: veículo, comparativo, consolidados, controle
+├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png
+├── testes/              python -m unittest discover -s testes -t .
+├── docs/superpowers/specs/  o desenho aprovado
+├── instalar.bat, iniciar.bat, LEIA-ME.txt
 └── dados/               criada no primeiro uso (banco, fotos, relatórios, certificados)
 ```
 
 ## Tecnologias
 
 - **Python** (biblioteca padrão: `http.server`, `sqlite3`), **reportlab** (PDF), **Pillow** (miniaturas), **segno** (QR Code), **cryptography** (certificado local), **openpyxl** (Excel), **pillow-heif** (fotos HEIC).
-- **HTML, CSS e JavaScript** puros, sem frameworks. IndexedDB e service worker para o modo offline.
+- **HTML, CSS e JavaScript** puros no painel, sem frameworks. O aplicativo Android (Flutter) é um projeto à parte.
 - Mapa com fundo do **OpenStreetMap**.

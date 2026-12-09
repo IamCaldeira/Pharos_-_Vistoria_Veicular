@@ -3,9 +3,9 @@ LEVANTAMENTO DA FROTA MUNICIPAL - PREFEITURA DE CALDEIRA DE MINAS
 
 1) INSTALAÇÃO (uma única vez, com o notebook COM INTERNET)
    - Dois cliques em  instalar.bat
-   - Precisa do Python 3 instalado (marque "Add Python to PATH").
-   - Instala as bibliotecas (PDF, QR Code, certificado, Excel e fotos HEIC), baixa os
-     ícones (Font Awesome) e cria o certificado local.
+   - Precisa do Python 3.11 ou mais novo (marque "Add Python to PATH").
+   - Instala as bibliotecas (PDF, QR Code, certificados, Excel e fotos HEIC), baixa os
+     ícones (Font Awesome) e cria os certificados locais.
    - Se o download dos ícones falhar, conecte à internet e rode:
      python servidor.py --preparar
    - Depois disso o sistema funciona SEM internet (só o fundo do mapa precisa dela).
@@ -14,56 +14,68 @@ LEVANTAMENTO DA FROTA MUNICIPAL - PREFEITURA DE CALDEIRA DE MINAS
    - Ligue o Hotspot móvel do Windows, conecte o celular e dê dois cliques em iniciar.bat
    - O painel abre sozinho (http://localhost:8000).
    - PRIMEIRO USO: crie o usuário ADMINISTRADOR (nome, matrícula, senha).
-   - Em "Usuários" o administrador cria os vistoriadores (matrícula + senha inicial).
-     Cada um pode trocar a própria senha em "Alterar senha".
+   - Em "Usuários" o administrador cria os demais (vistoriador, gestor da secretaria, consulta).
 
-3) CELULAR NOVO (uma vez por aparelho)  - tira o aviso de "conexão não segura",
-   libera o GPS e o modo OFFLINE
-   - No painel, toque em "Celular novo? Instalar certificado" e leia o QR Code
-     (ou abra  http://IP-DO-NOTEBOOK:8000/certificado  no celular).
-   - Baixe e instale o certificado (passo a passo na própria página: Android e iPhone).
-   - Depois abra o QR Code principal do painel. Entre COM CONEXÃO uma vez, para o
-     celular baixar a lista de veículos. Opcional: "Adicionar à tela inicial".
-   - Se o IP do notebook mudar, NÃO precisa instalar nada de novo.
+3) APLICATIVO DE VISTORIA (Android)
+   - A vistoria é feita pelo aplicativo SIGFrota, instalado no celular. Ele substitui a
+     antiga tela web do celular.
+   - Pareamento (uma vez por aparelho): no painel, o quadro "Conectar o aplicativo" mostra
+     um QR Code. No aplicativo, escolha "Conectar ao servidor" e leia esse QR Code. Ele leva
+     os endereços do notebook e a impressão digital do certificado, e o aplicativo só
+     confia nesse certificado. Não é preciso instalar certificado no celular.
+   - Depois de ler o QR Code e entrar com a matrícula e a senha, o aplicativo baixa a lista
+     de veículos e funciona normalmente OFFLINE. Se o IP do notebook mudar, leia o QR Code
+     de novo.
+   - Ao voltar ao alcance do notebook, o aplicativo envia as vistorias com as fotos e o
+     relatório PDF é gerado.
 
-4) MODO OFFLINE (celular)
-   - Longe do alcance do hotspot, a vistoria continua normalmente: fotos, dados e GPS
-     ficam salvos no celular. No topo aparece "Sem conexão · N envios pendentes".
-   - Ao voltar ao alcance do notebook, tudo é enviado sozinho e o relatório PDF é gerado.
-   - Não limpe os dados do navegador enquanto houver envios pendentes.
-   - Os horários registrados são os da hora em que a foto/vistoria foi feita.
+4) O QUE O APLICATIVO REGISTRA
+   - Tipo de vistoria: periódica, entrega a motorista, devolução, cessão a terceiros, sinistro.
+   - Hodômetro/horímetro, com aviso quando a leitura é menor que a anterior ou o aumento
+     é grande demais.
+   - Roteiros por tipo de bem: veículos, máquinas e implementos agrícolas (grade, arado,
+     roçadeira, carreta, plantadeira, pulverizador, distribuidor, com contagem de peças).
+   - Posse: própria, cedida por terceiros ao município ou própria cedida a terceiros.
+   - Pendência grave (não pode rodar): vira uma providência a ser baixada no painel.
+   - Placa patrimonial nova: vira uma providência para o setor de patrimônio.
+   - Fotos com data, hora e GPS (marca d'água só na cópia; o original é guardado).
+   - Assinaturas do vistoriador e do responsável, desenhadas na tela, com código de integridade.
 
-   O QUE PREENCHER NA VISTORIA
-   - Situação aparente (obrigatória). "Não localizado" dispensa as fotos.
-   - Categoria: Veículo ou Máquina. Em máquinas, informe se há placa patrimonial colada.
-   - Plotagem, placa legível, para-brisa quebrado, faróis/lanternas (com defeito,
-     a descrição do problema é obrigatória).
-   - Odômetro/horímetro, local, onde é utilizado, motorista, itens de segurança
-     (estepe, triângulo, macaco, chave de roda) e observações.
-   - Depois, siga o roteiro de fotos, revise e conclua.
+5) NO PAINEL
+   - Conferência: o administrador ou o gestor da secretaria aprova a vistoria ou a devolve
+     pedindo para refazer etapas.
+   - Histórico das vistorias de cada veículo e COMPARATIVO entre duas vistorias (o que
+     piorou, itens que sumiram, avarias novas, fotos lado a lado).
+   - "Envios do app": vistorias que chegaram com conflito (banco zerado, veículo já com
+     vistoria igual ou mais nova, veículo excluído, placa duplicada) esperam a decisão do
+     administrador: usar a recebida ou manter a atual.
+   - Secretarias: cadastro, junção e transferência de veículo entre secretarias, que exige
+     o termo assinado digitalizado (a correção de cadastro errado não exige).
+   - Auditoria (só administrador): quem fez o quê e quando, com filtros e exportação em CSV.
 
-5) PERFIS
-   - Administrador: tudo (importar, editar, excluir, zerar banco, usuários).
-   - Vistoriador: vistoria no celular, consulta no painel e geração de relatórios.
+6) PERFIS
+   - Administrador: tudo (importar, editar, excluir, zerar banco, usuários, secretarias).
+   - Vistoriador: vistoria no aplicativo, consulta no painel e relatórios.
+   - Gestor da Secretaria: vê, confere e emite relatórios só da sua secretaria.
+   - Consulta: relatórios (da secretaria escolhida ou de todas).
    - 5 senhas erradas seguidas bloqueiam a matrícula por 5 minutos.
 
-6) RELATÓRIOS (botão "Relatórios" no painel)
+7) RELATÓRIOS (botão "Relatórios" no painel)
    - Geral da frota, por secretaria, e Pendências (todas ou por secretaria, com campo de
      ciência do chefe do setor). O relatório de cada veículo é gerado ao concluir a vistoria.
-   - Todo PDF tem NÚMERO DE CONTROLE e CÓDIGO DE AUTENTICIDADE no rodapé, e um QR Code.
-     A verificação é no próprio painel (Relatórios > Verificar) ou pelo QR, na rede do notebook.
+   - Todo PDF tem NÚMERO DE CONTROLE e CÓDIGO DE AUTENTICIDADE no rodapé. Não há QR Code nos
+     relatórios. Para verificar, abra http://IP-DO-NOTEBOOK:8000/verificar (ou use
+     Relatórios > Verificar no painel) e digite o número e o código.
 
-7) ONDE FICAM OS ARQUIVOS (pasta "dados")
-   dados\fotos\PLACA\        fotos de cada veículo
-   dados\relatorios\         relatórios em PDF (pasta separada das fotos)
-   dados\frota.db            banco de dados (inclui usuários e números de controle)
-   dados\certificado\        certificados (NÃO compartilhe ca-chave.pem nem chave.pem)
-   dados\backups\            cópias do banco feitas pelo botão "Zerar banco"
-   dados\excluidos\          fotos excluídas (e fotos/PDFs guardados ao zerar o banco)
-   FAÇA BACKUP COPIANDO A PASTA "dados" TODOS OS DIAS.
+8) ONDE FICAM OS ARQUIVOS (pasta "dados")
+   dados\fotos\PLACA\        fotos de cada veículo (originais em "originais")
+   dados\relatorios\         relatórios em PDF
+   dados\arquivo\            vistorias anteriores guardadas (histórico)
+   dados\recebidos\          envios do aplicativo ainda não aplicados
+   dados\frota.db            banco de dados (usuários, números de controle, auditoria)
+   dados\certificado\        certificados (NÃO compartilhe os arquivos *-chave.pem nem chave.pem)
 
-8) PERSONALIZAR O CABEÇALHO DO PDF
-   Edite a lista CABECALHO no início de relatorio.py. O brasão é web\brasao.png.
+   FAÇA BACKUP copiando a pasta "dados" todos os dias.
 
-ATUALIZANDO uma versão antiga: extraia o ZIP novo sobre a pasta antiga e NÃO apague "dados".
-O banco é atualizado sozinho. Ao abrir, o sistema pede para criar o administrador.
+ATUALIZANDO DA VERSÃO ANTERIOR
+   Esta versão usa um banco novo. Comece com a pasta "dados" vazia (ou renomeie a antiga).
