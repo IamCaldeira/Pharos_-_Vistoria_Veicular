@@ -1,4 +1,4 @@
-<p align="center"><img src="web/pharos.svg" alt="Pharos: o farol do patrimônio público" width="560"></p>
+<p align="center"><img src="web/pharos-animada.svg" alt="Pharos: o farol do patrimônio público" width="560"></p>
 <p align="center"><em>Vigiar, registrar, comprovar.</em></p>
 
 # Pharos — Levantamento da Frota Municipal de Caldeira de Minas
@@ -117,7 +117,7 @@ sistema_vistorias/
 │   ├── sync.py          recebimento das vistorias do aplicativo
 │   ├── rotas/           uma rota por assunto (app, veículos, vistorias, relatórios...)
 │   └── relatorio/       PDFs: veículo, comparativo, consolidados, controle
-├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png, pharos.svg
+├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png, pharos.svg (logo) e pharos-animada.svg (README)
 ├── testes/              python -m unittest discover -s testes -t .
 ├── docs/superpowers/specs/  o desenho aprovado
 ├── instalar.bat, iniciar.bat, LEIA-ME.txt
