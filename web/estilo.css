@@ -26,7 +26,7 @@ label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px;color:#3341
 #login .btn{width:100%;margin-top:16px;padding:13px}
 /* painel */
 .topo{background:var(--azul);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.topo .marca-pharos{height:44px;display:block}
+.topo .marca-pharos{height:56px;display:block}
 .topo .sep{width:1px;align-self:stretch;margin:4px 0;background:rgba(255,255,255,.3)}
 .orgao{display:flex;align-items:center;gap:10px;line-height:1.25}
 .orgao img{height:48px;width:auto}
