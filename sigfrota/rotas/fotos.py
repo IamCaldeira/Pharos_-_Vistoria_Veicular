@@ -1,0 +1,2 @@
+PUBLICAS = []
+PROTEGIDAS = []
