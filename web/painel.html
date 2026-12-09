@@ -16,7 +16,9 @@
   </div>
   <div class="dir">
     <span><i class="fa-solid fa-user"></i> <span id="usuario"></span></span>
-    <a class="btn peq" href="/m" target="_blank" title="Abre a tela de vistoria (a mesma do celular)"><i class="fa-solid fa-clipboard-check"></i> Vistoriar</a>
+    <button class="btn sec peq so-admin" id="bEnvios" title="Vistorias enviadas pelo aplicativo e conflitos para decidir"><i class="fa-solid fa-mobile-screen"></i> Envios do app</button>
+    <button class="btn sec peq so-admin" id="bSecretarias"><i class="fa-solid fa-building"></i> Secretarias</button>
+    <button class="btn sec peq so-admin" id="bAuditoria"><i class="fa-solid fa-clipboard-list"></i> Auditoria</button>
     <button class="btn sec peq so-admin" id="bUsuarios"><i class="fa-solid fa-users-gear"></i> Usuários</button>
     <button class="btn sec peq" id="bSenha"><i class="fa-solid fa-key"></i> Alterar senha</button>
     <button class="btn sec peq" id="sair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
@@ -30,7 +32,7 @@
       <section class="caixa" id="progresso"></section>
     </div>
     <section class="caixa qr" id="qrbox">
-      <h3><i class="fa-solid fa-qrcode"></i> Vistoria no celular</h3>
+      <h3><i class="fa-solid fa-qrcode"></i> Conectar o aplicativo</h3>
       <div id="qrimg"></div>
       <div class="url" id="qrurl"></div>
       <select id="qrip" style="display:none"></select>
@@ -96,6 +98,8 @@
   </section>
 </main>
 
+<!-- janela genérica das telas novas -->
+<div class="modal" id="mGen"><div class="jan" id="gen"></div></div>
 <!-- detalhe -->
 <div class="modal" id="mDet"><div class="jan" id="det"></div></div>
 <!-- novo -->
@@ -139,26 +143,10 @@
   </div>
   <div class="acoes"><button class="btn sec" id="vrGo"><i class="fa-solid fa-magnifying-glass"></i> Verificar</button></div>
 </div></div>
-<!-- usuários -->
-<div class="modal" id="mUsr"><div class="jan">
-  <h2><i class="fa-solid fa-users-gear"></i> Usuários e perfis
-    <button class="btn sec peq fechar" data-fechar><i class="fa-solid fa-xmark"></i> Fechar</button></h2>
-  <div class="tab-wrap" style="max-height:300px"><table class="tab-usr"><thead><tr><th>Nome</th><th>Matrícula</th><th>Perfil</th><th>Situação</th><th>Ações</th></tr></thead>
-    <tbody id="usrBody"></tbody></table></div>
-  <h3 style="color:var(--azul);margin:16px 0 0"><i class="fa-solid fa-user-plus"></i> Novo usuário</h3>
-  <div class="form-linha">
-    <div><label>Nome completo</label><input type="text" id="nuNome"></div>
-    <div><label>Matrícula</label><input type="text" id="nuMat"></div>
-    <div><label>Perfil</label><select id="nuPerfil"><option value="vistoriador">Vistoriador</option><option value="admin">Administrador</option></select></div>
-    <div><label>Senha inicial</label><input type="text" id="nuSenha" placeholder="mín. 4 caracteres"></div>
-    <button class="btn verde" id="nuCriar"><i class="fa-solid fa-plus"></i> Criar</button>
-  </div>
-  <div class="erro" id="usrErro"></div>
-  <div class="leg"><span><b>Administrador:</b> tudo (importar, editar, excluir, zerar banco, usuários).</span>
-    <span><b>Vistoriador:</b> vistoria no celular, consulta no painel e geração de relatórios.</span></div>
-</div></div>
+
 
 <script src="/web/comum.js"></script>
+<script src="/web/painel-extra.js"></script>
 <script>
 let cfg = null, filtro = 'todos', busca = '', fsec = '', usuario = null, ultimaLista = [], resumoAtual = null;
 const admin = () => usuario && usuario.perfil === 'admin';
@@ -173,6 +161,9 @@ const CARDS = [
   ['itens', 'Itens de segurança ausentes', 'fa-screwdriver-wrench', '#00838f', 'itens'],
   ['puladas', 'Fotos puladas', 'fa-forward', '#e65100', 'puladas'],
   ['gps', 'Sem GPS / impreciso', 'fa-location-crosshairs', '#455a64', 'gps'],
+  ['pendencia_grave', 'Pendência grave', 'fa-triangle-exclamation', '#b71c1c', 'pendencia_grave'],
+  ['hodometro', 'Hodômetro suspeito', 'fa-gauge-high', '#6d4c41', 'hodometro'],
+  ['devolvida', 'Devolvidas p/ complemento', 'fa-rotate-left', '#ad1457', 'devolvida'],
 ];
 const CAMPOS = [
   ['patrimonio', 'Nº de patrimônio'], ['placa', 'Placa'], ['tipo', 'Tipo', 'tipos'],
@@ -189,7 +180,7 @@ function tratar(e) { if (e.sessao) { location.reload(); return; } alert(e.messag
 
 iniciarSessao(async eu => {
   usuario = eu;
-  $('#usuario').innerHTML = `${esc(eu.nome)} (Mat. ${esc(eu.matricula)}) <span class="tag-perfil">${eu.perfil === 'admin' ? 'Administrador' : 'Vistoriador'}</span>`;
+  $('#usuario').innerHTML = `${esc(eu.nome)} (Mat. ${esc(eu.matricula)}) <span class="tag-perfil">${esc(nomePerfil(eu.perfil))}${eu.secretaria ? ' · ' + esc(eu.secretaria) : ''}</span>`;
   await montarQR();
   await carregar();
   setInterval(() => { if (!modalAberto()) carregar().catch(() => {}); }, 8000);
@@ -201,24 +192,20 @@ $('#bSenha').onclick = abrirAlterarSenha;
 /* ---------- QR code ---------- */
 async function montarQR() {
   cfg = await api('/api/config');
-  const sel = $('#qrip'), atual = sel.value, opcoes = cfg.urls.map(u => u.ip);
-  if (sel.dataset.ips !== opcoes.join(',')) {
-    sel.innerHTML = cfg.urls.map(u => `<option value="${u.ip}">${u.ip}</option>`).join('');
-    sel.dataset.ips = opcoes.join(',');
-    if (opcoes.includes(atual)) sel.value = atual;
-  }
-  sel.style.display = cfg.urls.length > 1 ? 'block' : 'none'; sel.onchange = montarQR;
-  const u = cfg.urls.find(x => x.ip === sel.value) || cfg.urls[0];
-  $('#qrurl').textContent = u.celular;
-  $('#qrimg').innerHTML = cfg.qr_ok ? `<img alt="QR Code" src="/qr.svg?url=${encodeURIComponent(u.celular)}">`
-    : '<div class="leg">QR Code indisponível. Rode instalar.bat (pacote segno).</div>';
-  $('#qraviso').innerHTML = cfg.https_ativo
-    ? '<span><i class="fa-solid fa-lock"></i> HTTPS ativo (GPS e modo offline liberados).</span>'
-    : '<span style="color:#c62828"><i class="fa-solid fa-triangle-exclamation"></i> HTTPS desativado: sem GPS e sem modo offline no celular.</span>';
+  const sel = $('#qrip');
+  sel.style.display = 'none';
+  const u = cfg.urls[0];
+  // o QR de pareamento leva todos os endereços do computador e a impressão digital do certificado do app
+  let pare = null;
+  if (admin() && cfg.app_ativo) { try { pare = (await api('/api/app/pareamento')).texto; } catch (e) { pare = null; } }
+  $('#qrurl').textContent = pare ? 'No aplicativo: Conectar ao servidor, e ler este QR Code' : (u ? u.painel : '');
+  $('#qrimg').innerHTML = pare ? `<img alt="QR Code de pareamento" src="/qr.svg?texto=${encodeURIComponent(pare)}">`
+    : `<div class="leg">${admin() ? 'Certificado do aplicativo não preparado. Rode instalar.bat e abra o sistema de novo.' : 'O QR Code de pareamento é do administrador.'}</div>`;
+  $('#qraviso').innerHTML = cfg.app_ativo
+    ? '<span><i class="fa-solid fa-lock"></i> Conexão do aplicativo protegida (HTTPS).</span>'
+    : '<span style="color:#c62828"><i class="fa-solid fa-triangle-exclamation"></i> HTTPS do aplicativo desativado.</span>';
   $('#qrCertBtn').style.display = cfg.https_ativo ? 'inline' : 'none';
-  $('#qrCert').innerHTML = cfg.qr_ok
-    ? `<div>Na 1ª vez, aponte a câmera aqui e siga as instruções (instala o certificado):</div><img alt="QR do certificado" src="/qr.svg?url=${encodeURIComponent(u.certificado)}"><div class="url">${esc(u.certificado)}</div>`
-    : `<div class="url">${esc(u.certificado)}</div>`;
+  $('#qrCert').innerHTML = u ? `<div>Para abrir o painel em outro computador com HTTPS, instale o certificado:</div><img alt="QR do certificado" src="/qr.svg?url=${encodeURIComponent(u.certificado)}"><div class="url">${esc(u.certificado)}</div>` : '';
 }
 $('#qrCertBtn').onclick = () => { const b = $('#qrCert'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
 
@@ -425,6 +412,7 @@ function renderDetalhe(v) {
     <div class="etapas">${etapas}</div>
     <h3 style="color:var(--azul)"><i class="fa-solid fa-camera"></i> Fotos (${v.n_fotos})</h3>
     <div class="fotos">${fotos || '<div class="vazio" style="grid-column:1/-1">Nenhuma foto registrada.</div>'}</div>
+    <div id="detExtra"></div>
     <div class="erro" id="erroDet"></div>
     <div class="acoes">
       <button class="btn verde so-admin" id="dSalvar"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
@@ -435,6 +423,7 @@ function renderDetalhe(v) {
       <button class="btn verm so-admin" id="dExcluir"><i class="fa-solid fa-trash"></i> Excluir veículo</button>
     </div>`;
   if (!admin()) $$('#det [data-k], #det [data-item]').forEach(el => el.disabled = true);
+  if (window.completarDetalhe) completarDetalhe(v);
   const togF = () => { $('#boxFarois').style.display = $('#det [data-k=farois_funcionando]').value === 'Não' ? 'block' : 'none'; };
   $('#det [data-k=farois_funcionando]').onchange = togF; togF();
   const togP = () => { $('#boxPatr').style.visibility = $('#det [data-k=categoria]').value === 'Máquina' ? 'visible' : 'hidden'; };
@@ -531,38 +520,7 @@ $$('[data-rel]').forEach(b => b.onclick = async () => {
 });
 $('#vrGo').onclick = () => window.open(`/verificar?n=${encodeURIComponent($('#vrN').value.trim())}&c=${encodeURIComponent($('#vrC').value.trim())}`, '_blank');
 
-/* ---------- usuários (administrador) ---------- */
-async function abrirUsuarios() {
-  try {
-    const j = await api('/api/usuarios');
-    $('#usrBody').innerHTML = j.usuarios.map(u => `<tr data-id="${u.id}">
-      <td>${esc(u.nome)}</td><td>${esc(u.matricula)}</td>
-      <td>${u.perfil === 'admin' ? '<b>Administrador</b>' : 'Vistoriador'}</td>
-      <td>${u.ativo ? (u.tem_senha ? 'Ativo' : '<span style="color:#e65100">Sem senha</span>') : '<span style="color:#c62828">Desativado</span>'}</td>
-      <td style="white-space:nowrap">
-        <button class="btn sec peq" data-ua="senha" title="Definir nova senha"><i class="fa-solid fa-key"></i> Senha</button>
-        <button class="btn sec peq" data-ua="perfil" data-p="${u.perfil === 'admin' ? 'vistoriador' : 'admin'}"><i class="fa-solid fa-user-shield"></i> ${u.perfil === 'admin' ? 'Tornar vistoriador' : 'Tornar admin'}</button>
-        <button class="btn sec peq" data-ua="ativo" data-a="${u.ativo ? 0 : 1}"><i class="fa-solid fa-${u.ativo ? 'user-slash' : 'user-check'}"></i> ${u.ativo ? 'Desativar' : 'Ativar'}</button>
-      </td></tr>`).join('');
-    $('#usrErro').textContent = ''; $('#mUsr').classList.add('aberto');
-  } catch (e) { tratar(e); }
-}
-$('#bUsuarios').onclick = abrirUsuarios;
-$('#usrBody').onclick = async ev => {
-  const b = ev.target.closest('[data-ua]'); if (!b) return;
-  const id = b.closest('tr').dataset.id, nome = b.closest('tr').children[0].textContent, acao = b.dataset.ua;
-  let dados = {};
-  if (acao === 'senha') { const s = prompt(`Nova senha para ${nome} (mínimo 4 caracteres):`); if (!s) return; dados = {senha: s}; }
-  else if (acao === 'perfil') { if (!confirm(`Alterar o perfil de ${nome}?`)) return; dados = {perfil: b.dataset.p}; }
-  else { if (!confirm(`${b.dataset.a === '1' ? 'Ativar' : 'Desativar'} ${nome}?`)) return; dados = {ativo: b.dataset.a === '1'}; }
-  try { await post(`/api/usuarios/${id}/${acao}`, dados); abrirUsuarios(); } catch (e) { $('#usrErro').textContent = e.message; }
-};
-$('#nuCriar').onclick = async () => {
-  try {
-    await post('/api/usuarios', {nome: $('#nuNome').value, matricula: $('#nuMat').value, perfil: $('#nuPerfil').value, senha: $('#nuSenha').value});
-    ['#nuNome', '#nuMat', '#nuSenha'].forEach(s => $(s).value = ''); abrirUsuarios();
-  } catch (e) { $('#usrErro').textContent = e.message; }
-};
+/* usuários, secretarias, envios e auditoria: web/painel-extra.js */
 </script>
 </body>
 </html>

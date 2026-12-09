@@ -6,7 +6,7 @@ import time
 
 from .. import conferencia as conf
 from ..arquivos import apagar_arquivo_foto, pasta_fotos, pdf_path
-from ..assinaturas import apagar_imagens
+from ..assinaturas import apagar_imagens, assinaturas_de
 from ..coleta import (alerta_hodometro, conferir_hodometro, conferir_tipo, nome_tipo_vistoria)
 from ..db import nova_base
 from ..definicoes import CAD, GPS_RUIM, ITENS, SITUACOES, TIPOS, TIPOS_VISTORIA, VIST
@@ -66,7 +66,7 @@ def listar(p, _):
             return False
         if filtro in ("pendente", "em_andamento", "concluido") and v["status"] != filtro:
             return False
-        if filtro in ("nao_localizado", "campo", "avarias", "puladas", "pendencia_grave", "hodometro") \
+        if filtro in ("nao_localizado", "campo", "avarias", "puladas", "pendencia_grave", "hodometro", "devolvida") \
                 and filtro not in v["alertas"]:
             return False
         if filtro == "aguardando_conferencia" and v.get("conferencia") != "aguardando":
@@ -93,7 +93,28 @@ def ficha(p, m):
     v = achar(p.app, int(m[1]))
     exigir_visivel(p.usuario, v)
     p.json({"ok": True, "veiculo": veiculo_dict(p.app, v, True), "pode_conferir": conf.pode_conferir(p.usuario),
-            "providencias": providencias_de(p.app, v["ident"]), **historico_de(p.app, p.usuario, "veiculo", v["id"])})
+            "providencias": providencias_de(p.app, v["ident"]), "assinatura": _assinatura(p.app, v),
+            **historico_de(p.app, p.usuario, "veiculo", v["id"])})
+
+
+def _assinatura(app, v):
+    a = assinaturas_de(v, fotos_do_veiculo(app, v["id"]), pasta_fotos(app, v["chave"]))
+    if not a:
+        return None
+    base, r = f"/api/veiculos/{v['id']}/assinatura/", a["responsavel"]
+    return {"em": a.get("em"), "integridade": a["integridade"], "intacta": a["intacta"],
+            "sem_responsavel": a.get("sem_responsavel") or "", "vistoriador": base + "vistoriador",
+            "responsavel": r and {"nome": r["nome"], "matricula": r["matricula"], "url": base + "responsavel"}}
+
+
+def assinatura_imagem(p, m):
+    v = achar(p.app, int(m[1]))
+    exigir_visivel(p.usuario, v)
+    a = assinaturas_de(v, fotos_do_veiculo(p.app, v["id"]), pasta_fotos(p.app, v["chave"]))
+    caminho = a and (a["vistoriador"] if m[2] == "vistoriador" else a["responsavel"] and a["responsavel"]["arquivo"])
+    if not caminho:
+        raise RotaErro("Assinatura não encontrada", 404)
+    p.arquivo(caminho, extra={"Cache-Control": "private, no-store"})
 
 
 def resumo(p, _):
@@ -348,6 +369,7 @@ PUBLICAS = [("GET", "/api/config", config)]
 PROTEGIDAS = [
     ("GET", "/api/resumo", resumo),
     ("GET", "/api/veiculos", listar),
+    ("GET", re.compile(r"/api/veiculos/(\d+)/assinatura/(vistoriador|responsavel)"), assinatura_imagem),
     ("GET", re.compile(r"/api/veiculos/(\d+)"), ficha),
     ("GET", "/api/modelo.csv", modelo),
     ("GET", "/api/exportar.csv", exportar),

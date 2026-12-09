@@ -81,6 +81,21 @@ class TesteRelatorios(TesteSync):
         for esperado in ("hodômetro diminuiu", "Item que sumiu: Estepe", "Pendência grave nova: Freio", "Avaria nova: Amassado"):
             self.assertIn(esperado, texto)
 
+    def test_painel_e_assinatura_na_ficha(self):
+        vid, m, _ = self.concluir()
+        st, corpo, _ = self.adm.pedir("GET", "/")
+        self.assertIn(b"painel-extra.js", corpo)
+        self.assertNotIn(b"/m\"", corpo)  # o celular.html foi substituído pelo aplicativo
+        st, js, _ = self.adm.pedir("GET", "/web/painel-extra.js")
+        self.assertEqual(st, 200)
+        ficha = self.adm.json("GET", f"/api/veiculos/{vid}")[1]
+        a = ficha["assinatura"]
+        self.assertTrue(a["intacta"])
+        self.assertEqual(a["sem_responsavel"], "Ninguém no local")
+        st, img, cab = self.adm.pedir("GET", a["vistoriador"])
+        self.assertEqual((st, img[1:4]), (200, b"PNG"))
+        self.assertEqual(self.adm.pedir("GET", f"/api/veiculos/{vid}/assinatura/responsavel")[0], 404)
+
     def test_consolidados_e_permissao(self):
         self.concluir()
         for caminho, corpo in (("/api/relatorio_geral", {}), ("/api/relatorio_secretaria", {"secretaria": "Saúde"}),

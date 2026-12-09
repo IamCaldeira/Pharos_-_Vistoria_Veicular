@@ -14,6 +14,9 @@ const ALERTAS = {
   parabrisa_quebrado: ['fa-window-maximize', 'Para-brisa quebrado'],
   farois_defeito: ['fa-lightbulb', 'Faróis/lanternas com defeito'],
   placa_ilegivel: ['fa-eye-slash', 'Placa ilegível'],
+  pendencia_grave: ['fa-triangle-exclamation', 'Pendência grave (não pode rodar)'],
+  hodometro: ['fa-gauge-high', 'Hodômetro suspeito'],
+  devolvida: ['fa-rotate-left', 'Vistoria devolvida para complemento'],
   itens_faltando: ['fa-screwdriver-wrench', 'Item de segurança ausente (estepe, triângulo, macaco ou chave de roda)'],
 };
 const badge = s => `<span class="badge b-${s}">${STATUS[s] || s}</span>`;
