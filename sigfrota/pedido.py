@@ -131,7 +131,7 @@ def procurar(lista, metodo, caminho):
 
 def rotas_do_sistema():
     from .rotas import acesso, app as r_app, auditoria as r_aud, fotos, paginas, relatorios, secretarias, veiculos, vistorias
-    publicas = [*acesso.PUBLICAS, *veiculos.PUBLICAS, *paginas.PUBLICAS]
+    publicas = [*acesso.PUBLICAS, *veiculos.PUBLICAS, *paginas.PUBLICAS, *relatorios.PUBLICAS]
     protegidas = [*acesso.PROTEGIDAS, *veiculos.PROTEGIDAS, *fotos.PROTEGIDAS, *r_app.PROTEGIDAS,
                   *paginas.PROTEGIDAS, *relatorios.PROTEGIDAS, *secretarias.PROTEGIDAS, *r_aud.PROTEGIDAS,
                   *vistorias.PROTEGIDAS]

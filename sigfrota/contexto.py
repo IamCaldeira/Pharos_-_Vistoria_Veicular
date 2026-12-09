@@ -35,6 +35,8 @@ class Contexto:
         self.log = print
         self.gerar_pdf_veiculo = None  # definido pelo módulo de relatórios
         self.lock = threading.RLock()
+        from .relatorio import instalar
+        instalar(self)
 
     def ips_locais(self):
         if self.ips_fixos is not None:
