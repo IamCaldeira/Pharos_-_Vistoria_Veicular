@@ -61,8 +61,13 @@ class TesteAcesso(unittest.TestCase):
         self.assertEqual(adm.json("POST", f"/api/usuarios/{meu}/ativo", {"ativo": False})[0], 400)
 
     def test_auditoria_registra_login(self):
+        import time
         self.amb.admin()
-        regs = self.amb.app.banco.todos("SELECT acao FROM auditoria")
+        for _ in range(50):  # a auditoria é gravada logo depois da resposta
+            regs = self.amb.app.banco.todos("SELECT acao FROM auditoria")
+            if regs:
+                break
+            time.sleep(0.05)
         self.assertTrue(any(r["acao"] == "Criou o primeiro administrador" for r in regs))
 
 
