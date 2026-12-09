@@ -17,12 +17,17 @@ except ImportError:  # pragma: no cover
     PILImage = None
 
 
+# Identificador que o aplicativo Android confere no QR de pareamento (pareamento.dart).
+# Só pode mudar junto com uma nova versão do aplicativo.
+ID_PAREAMENTO = "sigfrota"
+
+
 def texto_pareamento(app):
     """Conteúdo do QR Code "Conectar celular": endereços e impressão digital do certificado."""
     if not app.app_ativo or not (app.cert_dir / "app-ca.pem").exists():
         raise RotaErro("O certificado não foi preparado. Rode instalar.bat e abra o sistema de novo.")
     ips = app.ips_locais()
-    return json.dumps({"app": "sigfrota", "v": 1,
+    return json.dumps({"app": ID_PAREAMENTO, "v": 1,
                        "enderecos": [f"https://{ip}:{app.porta_app}" for ip in ips],
                        "http": [f"http://{ip}:{app.porta_http}" for ip in ips],
                        "ca_sha256": digital_da_autoridade_app(app)}, separators=(",", ":"))

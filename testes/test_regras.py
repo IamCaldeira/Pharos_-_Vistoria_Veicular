@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from sigfrota import coleta, implementos, posse, regras
-from sigfrota.erros import RotaErro
+from pharos import coleta, implementos, posse, regras
+from pharos.erros import RotaErro
 from testes.apoio import limpar, novo_app
 
 

@@ -1,4 +1,7 @@
-LEVANTAMENTO DA FROTA MUNICIPAL - PREFEITURA DE CALDEIRA DE MINAS
+PHAROS - O FAROL DO PATRIMÔNIO PÚBLICO
+Vigiar, registrar, comprovar.
+
+Levantamento da Frota Municipal - Prefeitura de Caldeira de Minas
 ==========================================================
 
 1) INSTALAÇÃO (uma única vez, com o notebook COM INTERNET)
@@ -17,7 +20,7 @@ LEVANTAMENTO DA FROTA MUNICIPAL - PREFEITURA DE CALDEIRA DE MINAS
    - Em "Usuários" o administrador cria os demais (vistoriador, gestor da secretaria, consulta).
 
 3) APLICATIVO DE VISTORIA (Android)
-   - A vistoria é feita pelo aplicativo SIGFrota, instalado no celular. Ele substitui a
+   - A vistoria é feita pelo aplicativo de vistoria (Android), instalado no celular. Ele substitui a
      antiga tela web do celular.
    - Pareamento (uma vez por aparelho): no painel, o quadro "Conectar o aplicativo" mostra
      um QR Code. No aplicativo, escolha "Conectar ao servidor" e leia esse QR Code. Ele leva

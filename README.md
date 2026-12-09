@@ -1,4 +1,7 @@
-# Levantamento da Frota Municipal — Prefeitura de Caldeira de Minas
+<p align="center"><img src="web/pharos.svg" alt="Pharos: o farol do patrimônio público" width="560"></p>
+<p align="center"><em>Vigiar, registrar, comprovar.</em></p>
+
+# Pharos — Levantamento da Frota Municipal de Caldeira de Minas
 
 Sistema para **automatizar a vistoria visual dos veículos e máquinas** da frota municipal da Prefeitura de Caldeira de Minas. O objetivo é tornar o levantamento mais **rápido**, **padronizado** e **organizado**: cada vistoria segue o mesmo roteiro, os dados e as fotos vão direto do celular para o notebook, e os relatórios saem prontos.
 
@@ -40,7 +43,7 @@ O servidor local, feito em Python, cria duas autoridades certificadoras: uma par
 ## Requisitos
 
 - Notebook com Windows e **Python 3** instalado (marque *Add Python to PATH* na instalação).
-- Celular Android com o aplicativo SIGFrota.
+- Celular Android com o aplicativo de vistoria.
 - Internet na instalação. No uso diário, só o fundo do mapa precisa dela.
 
 ## Instalação (uma única vez, com internet)
@@ -52,13 +55,14 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 ## Uso diário
 
 1. Ligue o **Hotspot móvel** do Windows e conecte o celular a ele.
-2. Dois cliques em **`iniciar.bat`**. O painel abre sozinho (`http://localhost:8000`).
+2. Dois cliques em **`iniciar.bat`**. A janela do servidor mostra a marca do Pharos animada e o painel abre sozinho (`http://localhost:8000`).
+   Para abrir sem a animação, defina a variável `PHAROS_SEM_ANIMACAO=1`; para não abrir o navegador, `PHAROS_SEM_NAVEGADOR=1`.
 3. **Primeiro uso:** crie o usuário **administrador** (nome, matrícula e senha).
 4. Em **Usuários**, o administrador cria os vistoriadores (matrícula + senha inicial). Cada um pode trocar a própria senha em **Alterar senha**.
 
 ### Aplicativo no celular (uma vez por aparelho)
 
-1. Instale o aplicativo SIGFrota no Android.
+1. Instale o aplicativo de vistoria no Android.
 2. No painel, o quadro **Conectar o aplicativo** mostra o QR Code de pareamento. No aplicativo, escolha *Conectar ao servidor* e leia o QR Code.
 3. Entre com matrícula e senha. O aplicativo baixa a lista de veículos e passa a funcionar offline.
 4. Se o IP do notebook mudar, leia o QR Code de novo.
@@ -93,7 +97,7 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 ## Personalizar o cabeçalho do PDF
 
-Edite a lista `CABECALHO` em `sigfrota/relatorio/base.py`. O brasão é `web\brasao.png`.
+Edite a lista `CABECALHO` em `pharos/relatorio/base.py`. O brasão é `web\brasao.png`.
 
 ## Atualizando de uma versão antiga
 
@@ -103,16 +107,17 @@ Esta versão usa um banco novo: comece com a pasta `dados` vazia (guarde a antig
 
 ```
 sistema_vistorias/
-├── servidor.py          ponto de entrada (só chama sigfrota.principal)
-├── sigfrota/            pacote do servidor
+├── servidor.py          ponto de entrada (só chama pharos.principal)
+├── pharos/              pacote do servidor
 │   ├── principal.py     inicialização: ícones, certificados, HTTP, HTTPS e HTTPS do app
+│   ├── abertura.py      marca do Pharos animada na janela do servidor
 │   ├── pedido.py        servidor HTTP, rotas e permissões por pedido
 │   ├── db.py            banco SQLite e gatilhos
 │   ├── definicoes.py    etapas, tipos de vistoria e campos
 │   ├── sync.py          recebimento das vistorias do aplicativo
 │   ├── rotas/           uma rota por assunto (app, veículos, vistorias, relatórios...)
 │   └── relatorio/       PDFs: veículo, comparativo, consolidados, controle
-├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png
+├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png, pharos.svg
 ├── testes/              python -m unittest discover -s testes -t .
 ├── docs/superpowers/specs/  o desenho aprovado
 ├── instalar.bat, iniciar.bat, LEIA-ME.txt

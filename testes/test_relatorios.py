@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from sigfrota.definicoes import ETAPAS
+from pharos.definicoes import ETAPAS
 from testes.test_sync import TesteSync
 
 
@@ -70,7 +70,7 @@ class TesteRelatorios(TesteSync):
         self.assertEqual((st, corpo[:4]), (200, b"%PDF"))
 
     def test_comparar_destaca_pioras(self):
-        from sigfrota.relatorio.comparativo import comparar
+        from pharos.relatorio.comparativo import comparar
         a = {"v": {"odometro": "1000", "categoria": "Veículo", "itens_obj": {"estepe": True}, "tipo_vistoria": "entrega",
                    "pendencia_grave": "Não"}, "fotos": []}
         d = {"v": {"odometro": "900", "categoria": "Veículo", "itens_obj": {"estepe": False}, "tipo_vistoria": "devolucao",

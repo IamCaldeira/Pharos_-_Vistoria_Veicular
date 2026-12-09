@@ -7,7 +7,7 @@ import uuid
 
 from PIL import Image
 
-from sigfrota.definicoes import ETAPAS
+from pharos.definicoes import ETAPAS
 from testes.apoio import Ambiente
 
 CSV = ("Patrimonio;Placa;Tipo;Marca/Modelo;Secretaria\n"

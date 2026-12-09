@@ -4,8 +4,8 @@ import unittest
 
 from PIL import Image
 
-from sigfrota import certificados, marca
-from sigfrota.rotas import paginas
+from pharos import certificados, marca
+from pharos.rotas import paginas
 from testes.apoio import Ambiente
 
 
@@ -22,7 +22,7 @@ class TesteRede(unittest.TestCase):
         self.assertIsNotNone(certificados.preparar_certificado_app(app))
         app.app_ativo = True
         t = json.loads(paginas.texto_pareamento(app))
-        self.assertEqual(t["app"], "sigfrota")
+        self.assertEqual(t["app"], paginas.ID_PAREAMENTO)
         self.assertEqual(t["enderecos"], [f"https://192.168.0.10:{app.porta_app}"])
         self.assertEqual(len(t["ca_sha256"]), 64)
         adm = self.amb.admin()

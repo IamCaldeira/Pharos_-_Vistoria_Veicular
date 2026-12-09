@@ -5,8 +5,8 @@ from pathlib import Path
 
 from PIL import Image
 
-from sigfrota import assinaturas
-from sigfrota.erros import RotaErro
+from pharos import assinaturas
+from pharos.erros import RotaErro
 
 
 def png_b64(cor=(0, 0, 0)):

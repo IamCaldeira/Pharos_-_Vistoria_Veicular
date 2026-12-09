@@ -101,7 +101,7 @@ def preparar_certificado_app(app):
     """Certificado exclusivo do aplicativo: a biblioteca TLS do Flutter não aceita autoridades com
     restrição por faixa de IP. Esta nunca é instalada em aparelho nenhum: só o app confia nela,
     depois de conferir a impressão digital lida no QR Code."""
-    return preparar_certificado(app, "app-", "Autoridade do Aplicativo SIGFrota", False)
+    return preparar_certificado(app, "app-", "Autoridade do Aplicativo Pharos", False)
 
 
 def digital_da_autoridade_app(app):

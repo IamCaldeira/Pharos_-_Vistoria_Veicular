@@ -6,6 +6,7 @@ import time
 import urllib.request
 import webbrowser
 
+from . import abertura
 from .certificados import preparar_certificado, preparar_certificado_app
 from .contexto import Contexto
 from .pedido import iniciar_http, iniciar_https
@@ -54,9 +55,9 @@ def principal(argv=None):
     with app.banco.tx():
         sincronizar(app.banco)
     iniciar_providencias(app)
-    print("=" * 62)
-    print("  LEVANTAMENTO DA FROTA MUNICIPAL - PREFEITURA DE CALDEIRA DE MINAS")
-    print("=" * 62)
+    abertura.mostrar()
+    print("  Levantamento da Frota Municipal - Prefeitura de Caldeira de Minas")
+    print("  " + "-" * 60)
     fa_ok = garantir_fontawesome(app)
     cert = preparar_certificado(app)
     cert_app = preparar_certificado_app(app)
@@ -88,7 +89,7 @@ def principal(argv=None):
     if not app.banco.um("SELECT 1 FROM usuarios WHERE perfil='admin' AND ativo=1"):
         print("\n  >> PRIMEIRO USO: no painel, crie o usuário ADMINISTRADOR (nome, matrícula e senha).")
     print("\n  Deixe esta janela aberta durante o levantamento. Ctrl+C para encerrar.\n")
-    if not os.environ.get("SIGFROTA_SEM_NAVEGADOR"):
+    if not os.environ.get("PHAROS_SEM_NAVEGADOR"):
         threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{app.porta_http}")).start()
     try:
         while True:

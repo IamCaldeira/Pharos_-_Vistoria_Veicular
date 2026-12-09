@@ -1,7 +1,7 @@
-# Servidor Python compatível com o APK SIGFrota (somente vistoria veicular)
+# Servidor Python compatível com o aplicativo Android (somente vistoria veicular)
 
 ## Intenção
-O APK Flutter (pasta `SIGFROTA - APK`) vai substituir a página web do celular (PWA), cujo modo offline
+O aplicativo Flutter (projeto à parte) vai substituir a página web do celular (PWA), cujo modo offline
 funcionava mal. Este servidor Python precisa atender o APK (pareamento por QR Code, importação da lista de
 veículos, envio de vistorias com fotos, relatórios) e trazer para o painel os recursos de vistoria do APK,
 mantendo a identidade visual atual do painel (pode emprestar detalhes de estilo do APK; nada de logo do outro projeto).
@@ -32,8 +32,8 @@ Banco atual pode ser descartado (sem migração). Commits sem co-authored, em et
 2. Crescer `servidor.py` num arquivo só (menor mudança, arquivo ilegível).
 3. Reescrita total do zero (descarta o que funciona).
 
-## Estrutura (decisão: pacote `sigfrota/`)
-`servidor.py` (entrada) · `sigfrota/`: `db`, `definicoes`, `regras`, `permissoes`, `sync`, `assinaturas`,
+## Estrutura (decisão: pacote `pharos/`)
+`servidor.py` (entrada) · `pharos/`: `db`, `definicoes`, `regras`, `permissoes`, `sync`, `assinaturas`,
 `conferencia`, `providencias`, `historico`, `auditoria`, `secretarias`, `relatorio/` (veículo, comparativo,
 geral), `rotas/` e `web/` (painel). Referência de comportamento: `servidor-js/src/*` e `app/lib/*` do APK.
 
@@ -48,5 +48,5 @@ Painel sem React; `/m` removido só no fim; verificação de autenticidade manti
 entrega/devolução com nome e matrícula do motorista em texto livre; testes em `unittest` por etapa.
 
 ## Fica para o construtor
-Formato exato do texto de pareamento e do `.sigfrota`, limites de tamanho, campos do manifesto da vistoria:
+Formato exato do texto de pareamento e do arquivo de exportação do aplicativo, limites de tamanho, campos do manifesto da vistoria:
 portar de `servidor-js/src/{sync,regras,coleta,assinaturas}.js` e `rotas/paginas.js`.

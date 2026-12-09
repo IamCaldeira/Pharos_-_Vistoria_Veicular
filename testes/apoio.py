@@ -5,8 +5,8 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from sigfrota.contexto import Contexto
-from sigfrota.pedido import iniciar_http
+from pharos.contexto import Contexto
+from pharos.pedido import iniciar_http
 
 
 def novo_app():

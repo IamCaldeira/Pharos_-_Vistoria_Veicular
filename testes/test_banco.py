@@ -1,6 +1,6 @@
 import unittest
 
-from sigfrota.db import base_id
+from pharos.db import base_id
 from testes.apoio import limpar, novo_app
 
 
