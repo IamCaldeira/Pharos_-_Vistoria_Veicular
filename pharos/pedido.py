@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from . import auditoria
+from . import arquivo_celular, auditoria
 from .erros import RotaErro
 from .permissoes import exigir_modulo, publico
 from .util import txt
@@ -157,7 +157,11 @@ def atender(app, h, metodo):
         if metodo not in ("GET", "POST"):
             raise RotaErro("Método não suportado.", 501)
         if metodo == "POST":
-            p.ler_corpo()
+            if p.caminho == arquivo_celular.ROTA:
+                # o arquivo do celular é lido em blocos pela própria rota; se ela recusar antes, a conexão fecha
+                h.close_connection = True
+            else:
+                p.ler_corpo()
         p.usuario = p.ler_sessao()
         alvo = procurar(publicas, metodo, p.caminho)
         if not alvo:

@@ -25,6 +25,10 @@ class TesteRede(unittest.TestCase):
         self.assertEqual(t["app"], paginas.ID_PAREAMENTO)
         self.assertEqual(t["enderecos"], [f"https://192.168.0.10:{app.porta_app}"])
         self.assertEqual(len(t["ca_sha256"]), 64)
+        # o aplicativo baixa a autoridade sem login e confere a impressão digital do QR
+        st, pem, _ = self.amb.cliente().pedir("GET", "/app-ca.crt")
+        self.assertEqual(st, 200)
+        self.assertEqual(pem.count(b"-----BEGIN CERTIFICATE-----"), 1)
         adm = self.amb.admin()
         st, r = adm.json("GET", "/api/app/pareamento")
         self.assertEqual(st, 200)

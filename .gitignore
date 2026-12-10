@@ -1,3 +1,7 @@
 /dados
 /__pycache____pycache__/
 *.pyc
+
+# aplicativo: APKs gerados
+*.apk
+app/entrega/

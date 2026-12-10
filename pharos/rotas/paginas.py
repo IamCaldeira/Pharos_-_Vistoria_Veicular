@@ -52,6 +52,11 @@ def ca_crt(p, _):
     p.arquivo(p.app.cert_dir / "ca.pem", download="Frota-CaldeiraDeMinas-CA.crt", tipo="application/x-x509-ca-cert")
 
 
+def app_ca_crt(p, _):
+    """Certificado da autoridade do aplicativo: o celular confere a impressão digital do QR antes de confiar."""
+    p.arquivo(p.app.cert_dir / "app-ca.pem", tipo="application/x-x509-ca-cert")
+
+
 def qr(p, _):
     if segno is None:
         raise RotaErro("QR Code indisponível (instale: pip install segno)", 501)
@@ -105,6 +110,7 @@ PUBLICAS = [
     ("GET", "/", painel),
     ("GET", "/certificado", certificado),
     ("GET", "/ca.crt", ca_crt),
+    ("GET", "/app-ca.crt", app_ca_crt),
     ("GET", re.compile(r"/web/(.+)"), estatico),
 ]
 PROTEGIDAS = [

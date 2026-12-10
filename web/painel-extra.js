@@ -221,9 +221,28 @@ async function abrirEnvios() {
     const linhas = env.envios.map(e => `<tr><td>${fmtData(e.criado_em)}</td><td>${esc(e.chave)}</td><td>${esc(e.vistoriador || e.enviado_nome)}</td>
       <td>${esc(ESTADOS_ENVIO[e.estado] || e.estado)}</td><td>${esc(MOTIVOS_REVISAO[e.motivo] ? '' : e.motivo)}</td></tr>`).join('');
     gen(`${cabGen('mobile-screen', 'Envios do aplicativo')}
+      <div class="bloco"><h3><i class="fa-solid fa-file-import"></i> Arquivo do celular</h3>
+        <p>Quando o Wi-Fi falha, o aplicativo grava as vistorias num arquivo <b>.pharos</b>. Copie-o para este computador e importe aqui.</p>
+        <div class="acoes"><input type="file" id="arqCelular" accept=".pharos,.sigfrota">
+          <button class="btn" id="bImportarCelular"><i class="fa-solid fa-upload"></i> Importar</button></div>
+        <div id="resImportacao"></div></div>
       ${cartoes || '<div class="faixa boa"><i class="fa-solid fa-circle-check"></i> Nenhuma vistoria aguardando decisão.</div>'}
       <h3 style="color:var(--azul)">Últimos envios</h3><div class="tab-wrap" style="max-height:280px"><table class="lista-h">
       <thead><tr><th>Data</th><th>Veículo</th><th>Quem enviou</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>`);
+    $('#bImportarCelular').onclick = async () => {
+      const arq = $('#arqCelular').files[0];
+      if (!arq) return alert('Escolha o arquivo .pharos copiado do celular.');
+      const b = $('#bImportarCelular'), res = $('#resImportacao');
+      b.disabled = true;
+      res.innerHTML = '<div class="faixa med"><i class="fa-solid fa-spinner fa-spin"></i> Importando... arquivos grandes levam alguns minutos.</div>';
+      try {
+        const r = await api('/api/app/importar', {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: arq});
+        const partes = [`${r.aplicadas} aplicada(s)`, `${r.revisao} aguardando decisão`, `${r.ja_recebidas} já recebida(s) antes`];
+        res.innerHTML = `<div class="faixa ${r.erros.length ? 'med' : 'boa'}"><i class="fa-solid fa-circle-check"></i> ${esc(partes.join(' · '))}</div>`
+          + r.erros.map(e => `<div class="faixa ruim">${esc(e)}</div>`).join('');
+        setTimeout(abrirEnvios, r.erros.length ? 8000 : 2500);
+      } catch (e) { res.innerHTML = ''; falha(e); } finally { b.disabled = false; }
+    };
     $$('#gen [data-dec]').forEach(b => b.onclick = async () => {
       const uuid = b.closest('[data-rev]').dataset.rev;
       if (b.dataset.dec === 'usar' && !confirm('Substituir a vistoria atual pela recebida do celular?')) return;

@@ -107,6 +107,7 @@ REGRAS = [
     ("POST", re_(r"/api/app/vistorias/([^/]+)/finalizar"), "Vistorias",
      "Concluiu o envio da vistoria do celular", None),
     ("POST", re_(r"/api/app/revisoes/([^/]+)"), "Vistorias", "Decidiu sobre a vistoria enviada pelo celular", None),
+    ("POST", "/api/app/importar", "Vistorias", "Importou o arquivo de vistorias do celular", None),
     ("POST", "/api/secretarias", "Secretarias", "Cadastrou secretaria", None),
     ("POST", re_(r"/api/secretarias/(\d+)"), "Secretarias", "Alterou a secretaria", g("secretaria")),
     ("POST", re_(r"/api/secretarias/(\d+)/juntar"), "Secretarias", "Juntou secretarias", g("secretaria")),

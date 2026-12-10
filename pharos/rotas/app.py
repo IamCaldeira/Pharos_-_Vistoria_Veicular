@@ -1,7 +1,7 @@
 """Rotas usadas pelo aplicativo (APK) e pela tela de envios."""
 import re
 
-from .. import sync
+from .. import arquivo_celular, sync
 from ..permissoes import relatorio_visivel
 
 
@@ -48,6 +48,10 @@ def finalizar(p, m):
     p.json({"ok": True, **sync.finalizar(p.app, m[1], u)})
 
 
+def importar(p, _):
+    arquivo_celular.receber(p)
+
+
 def decidir(p, m):
     p.exigir_admin()
     p.json({"ok": True, **sync.decidir(p.app, m[1], p.corpo_json().get("decisao"), p.usuario)})
@@ -64,4 +68,5 @@ PROTEGIDAS = [
     ("POST", re.compile(r"/api/app/vistorias/([^/]+)/fotos/([^/]+)"), guardar_foto),
     ("POST", re.compile(r"/api/app/vistorias/([^/]+)/finalizar"), finalizar),
     ("POST", re.compile(r"/api/app/revisoes/([^/]+)"), decidir),
+    ("POST", arquivo_celular.ROTA, importar),
 ]
