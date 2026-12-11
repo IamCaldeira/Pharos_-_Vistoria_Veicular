@@ -96,6 +96,28 @@ Qualquer pessoa confere em `/verificar` se o PDF é autêntico, digitando o núm
 
 ![Página de verificação confirmando um relatório autêntico](assets/capturas/06-verificacao.png)
 
+### Aplicativo no celular
+
+O vistoriador faz a vistoria no aplicativo Android, que funciona sem internet. Ele traz a lista de veículos, guia o roteiro de fotos com hora e GPS, pede as assinaturas na tela e guarda tudo no celular. Ao voltar ao alcance do notebook, envia as vistorias. Sem Wi-Fi, gera um arquivo que o administrador importa no painel.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="assets/capturas/app/01-entrada.png" width="230" alt="Tela de entrada do aplicativo com a logo do Pharos, o brasão e os campos de matrícula e senha"><br><sub><b>Entrada</b> com matrícula e senha</sub></td>
+    <td align="center" width="33%"><img src="assets/capturas/app/02-lista.png" width="230" alt="Lista de veículos pendentes com busca e filtros"><br><sub><b>Lista</b> com busca e filtros</sub></td>
+    <td align="center" width="33%"><img src="assets/capturas/app/03-menu.png" width="230" alt="Menu lateral com a logo do Pharos, os módulos e o envio das vistorias"><br><sub><b>Menu</b> com os módulos liberados</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/capturas/app/04-dados.png" width="230" alt="Dados de um Fiat Cronos: patrimônio, placa, tipo de vistoria, situação aparente e categoria"><br><sub><b>Dados do veículo</b> e situação</sub></td>
+    <td align="center"><img src="assets/capturas/app/05-foto.png" width="230" alt="Etapa Pneus com a foto do pneu e a legenda"><br><sub><b>Roteiro de fotos</b>, com legenda</sub></td>
+    <td align="center"><img src="assets/capturas/app/06-revisao.png" width="230" alt="Revisão da vistoria com o resumo dos dados e as fotos de cada etapa"><br><sub><b>Revisão</b> antes de concluir</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/capturas/app/07-assinatura.png" width="230" alt="Assinatura do vistoriador feita com o dedo na tela"><br><sub><b>Assinatura</b> com o dedo</sub></td>
+    <td align="center"><img src="assets/capturas/app/08-progresso.png" width="230" alt="Progresso do levantamento: percentual, vistorias do dia e andamento por secretaria"><br><sub><b>Progresso</b> por secretaria</sub></td>
+    <td align="center"><img src="assets/capturas/app/09-envio.png" width="230" alt="Envio das vistorias ao computador ou exportação de arquivo sem Wi-Fi"><br><sub><b>Envio</b> pela rede ou por arquivo</sub></td>
+  </tr>
+</table>
+
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
 ## <img src="assets/readme/secao-05.svg" height="34" align="top" alt="05"> Instalação
@@ -122,11 +144,12 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 ### Aplicativo no celular (uma vez por aparelho)
 
-1. Instale o aplicativo de vistoria no Android.
-2. No painel, o quadro **Conectar o aplicativo** mostra o QR Code de pareamento. No aplicativo, escolha *Conectar ao servidor* e leia o QR Code.
+1. Instale o aplicativo **Pharos** no Android. O APK é gerado a partir da pasta `app/` (veja o [LEIA-ME do aplicativo](app/README.md)).
+2. No painel, o quadro **Conectar o aplicativo** mostra o QR Code de pareamento. Na primeira abertura, o aplicativo pede para ler esse QR Code.
 3. Entre com matrícula e senha. O aplicativo baixa a lista de veículos e passa a funcionar offline.
 4. Se o IP do notebook mudar, leia o QR Code de novo.
 5. Ao voltar ao alcance do notebook, as vistorias são enviadas com as fotos e o PDF é gerado.
+6. Sem Wi-Fi, use **Exportar arquivo** no aplicativo, copie o arquivo `.pharos` para o notebook e importe em **Envios do app**, no painel.
 
 ### Perfis
 
@@ -163,6 +186,8 @@ Se o download dos ícones falhar, conecte o notebook à internet e rode `python 
 
 Edite a lista `CABECALHO` em `pharos/relatorio/base.py`. O brasão é `web\brasao.png`.
 
+Caldeira de Minas é uma cidade fictícia, usada para demonstração. O brasão dela, também fictício, fica em `marca/` (SVG, PNG e o gerador `gerar-brasoes.mjs`). Para usar o de outro órgão, troque `web\brasao.png` e os textos de `CABECALHO`.
+
 <img src="assets/readme/divisor.svg" alt="" width="100%">
 
 ## <img src="assets/readme/secao-09.svg" height="34" align="top" alt="09"> Atualizando de uma versão antiga
@@ -186,9 +211,11 @@ sistema_vistorias/
 │   ├── rotas/           uma rota por assunto (app, veículos, vistorias, relatórios...)
 │   └── relatorio/       PDFs: veículo, comparativo, consolidados, controle
 ├── web/                 painel.html, painel-extra.js, comum.js, estilo.css, fa/, brasao.png, pharos.svg e pharos-negativo.svg (logo)
+├── marca/               brasão fictício de Caldeira de Minas (SVG, PNG e gerador)
+├── app/                 aplicativo Android (Flutter): lib/, test/ e tool/ (capturas do README)
 ├── testes/              python -m unittest discover -s testes -t .
 ├── assets/readme/       imagens deste README
-├── assets/capturas/     capturas de tela com dados fictícios
+├── assets/capturas/     capturas de tela com dados fictícios (app/: as do aplicativo)
 ├── docs/superpowers/specs/  o desenho aprovado
 ├── instalar.bat, iniciar.bat, LEIA-ME.txt
 └── dados/               criada no primeiro uso (banco, fotos, relatórios, certificados)
@@ -199,7 +226,8 @@ sistema_vistorias/
 ## <img src="assets/readme/secao-11.svg" height="34" align="top" alt="11"> Tecnologias
 
 - **Python** (biblioteca padrão: `http.server`, `sqlite3`), **reportlab** (PDF), **Pillow** (miniaturas), **segno** (QR Code), **cryptography** (certificado local), **openpyxl** (Excel), **pillow-heif** (fotos HEIC).
-- **HTML, CSS e JavaScript** puros no painel, sem frameworks. O aplicativo Android (Flutter) é um projeto à parte.
+- **HTML, CSS e JavaScript** puros no painel, sem frameworks.
+- **Flutter (Dart)** no aplicativo Android, com **SQLite** no celular, câmera, GPS e leitura de QR Code. A conexão com o notebook só confia no certificado lido no pareamento.
 - Mapa com fundo do **OpenStreetMap**.
 
 <img src="assets/readme/divisor.svg" alt="" width="100%">
